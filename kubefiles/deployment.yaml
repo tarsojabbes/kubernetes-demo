@@ -1,0 +1,46 @@
+# Versão da API do Kubernetes usada para criar Deployments
+apiVersion: apps/v1
+
+# Tipo do recurso que estamos criando
+kind: Deployment
+
+# Informações básicas sobre o deployment
+metadata:
+  # Nome do deployment dentro do cluster
+  name: hello-app
+  
+  # Labels são "etiquetas" usadas para organizar e identificar recursos
+  labels:
+    app: hello-app
+
+# Configuração principal do deployment
+spec:
+  # Quantidade de pods que o Kubernetes deve manter rodando
+  replicas: 1
+
+  # Define quais pods pertencem a este deployment
+  selector:
+    matchLabels:
+      app: hello-app
+
+  # Modelo de como os pods devem ser criados
+  template:
+    metadata:
+      # Label aplicada aos pods criados
+      labels:
+        app: hello-app
+
+    spec:
+      # Lista de containers que existirão dentro do pod
+      containers:
+
+        # Nome do container
+        - name: hello-container
+
+          # Imagem Docker que será executada
+          image: nginxdemos/hello
+
+          # Portas usadas pelo container
+          ports:
+            # Porta onde a aplicação dentro do container escuta
+            - containerPort: 80

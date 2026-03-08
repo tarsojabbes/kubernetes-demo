@@ -1,0 +1,36 @@
+# Versão da API usada para criar serviços
+apiVersion: v1
+
+# Tipo de recurso
+kind: Service
+
+# Informações básicas do serviço
+metadata:
+  # Nome do service
+  name: hello-service
+
+# Configuração do service
+spec:
+
+  # Tipo de service
+  # NodePort permite acessar a aplicação fora do cluster
+  type: NodePort
+
+  # Define quais pods receberão o tráfego
+  # Ele conecta o service aos pods com a label "app: hello-app"
+  selector:
+    app: hello-app
+
+  # Configuração das portas
+  ports:
+    - # Protocolo usado
+      protocol: TCP
+
+      # Porta interna do serviço dentro do cluster
+      port: 80
+
+      # Porta do container que receberá as requisições
+      targetPort: 80
+
+      # Porta aberta no nó da máquina para acesso externo
+      nodePort: 30007
